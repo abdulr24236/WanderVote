@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WanderVote - Sign Up</title>
+    <link rel="stylesheet" href="css/auth.css"/>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h2>WanderVote</h2>
+            <p class="subtitle">Join the community of travelers</p>
+        </div>
+
+        <div class="field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe"/>
+        </div>
+
+        <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="name@example.com"/>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="pw-wrap">
+                <input type="password" id="password" placeholder="••••••••"/>
+                <span class="eye" onclick="togglePassword('password', this)">👁</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="role">Account Type</label>
+            <select id="role">
+                <option value="" disabled selected>Select your role</option>
+                <option value="TRAVELER">Traveler</option>
+                <option value="TRIP_MANAGER">Trip Manager</option>
+            </select>
+        </div>
+
+        <button onclick="signup()">Create Account</button>
+
+        <p>Already have an account? <a href="login.html">Sign In</a></p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

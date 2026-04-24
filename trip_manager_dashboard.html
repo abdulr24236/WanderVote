@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WanderVote - Trip Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <h1>WanderVote</h1>
+            <p>Trip Manager Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <span class="nav-section-label">Main</span>
+            <a class="nav-item active" onclick="showSection('overview', this)">
+                <span class="material-symbols-outlined">bar_chart</span> Overview
+            </a>
+            <a class="nav-item" onclick="showSection('trips', this)">
+                <span class="material-symbols-outlined">flight</span> My Trips
+            </a>
+            <a class="nav-item" onclick="showSection('participants', this)">
+                <span class="material-symbols-outlined">group</span> Participants
+            </a>
+            <a class="nav-item" onclick="showSection('voting', this)">
+                <span class="material-symbols-outlined">how_to_vote</span> Voting
+            </a>
+
+            <span class="nav-section-label">Reports</span>
+            <a class="nav-item" onclick="showSection('preferences', this)">
+                <span class="material-symbols-outlined">checklist</span> Preferences
+            </a>
+            <a class="nav-item" onclick="showSection('reports', this)">
+                <span class="material-symbols-outlined">history</span> Trip History
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar" id="avatarInitial">TM</div>
+                <div class="user-details">
+                    <div class="user-name" id="sidebarName">Trip Manager</div>
+                    <div class="user-role">Trip Manager</div>
+                </div>
+                <span class="logout-btn material-symbols-outlined" onclick="logout()" title="Logout">logout</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="topbar">
+            <div class="topbar-title" id="pageTitle">Overview</div>
+            <div class="topbar-date" id="topbarDate"></div>
+        </div>
+
+        <div class="content">
+
+            <!-- OVERVIEW -->
+            <div class="section active" id="section-overview">
+                <div class="stats-grid">
+                    <div class="stat-card blue">
+                        <div class="stat-label">Total Trips</div>
+                        <div class="stat-value">4</div>
+                        <div class="stat-sub">2 active, 2 completed</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-label">Participants</div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-sub">Across all trips</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-label">Pending Surveys</div>
+                        <div class="stat-value">7</div>
+                        <div class="stat-sub">Awaiting responses</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-label">Votes Cast</div>
+                        <div class="stat-value">18</div>
+                        <div class="stat-sub">In active trips</div>
+                    </div>
+                </div>
+
+                <div class="bottom-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Recent Trips</div>
+                            <a class="panel-action" onclick="showSection('trips', document.querySelectorAll('.nav-item')[1])">View all →</a>
+                        </div>
+                        <div class="trip-item">
+                            <div class="trip-icon"><span class="material-symbols-outlined">landscape</span></div>
+                            <div class="trip-info">
+                                <div class="trip-name">Northern Areas Trip</div>
+                                <div class="trip-meta">8 participants · Created 2 days ago</div>
+                            </div>
+                            <span class="trip-status status-voting">Voting</span>
+                        </div>
+                        <div class="trip-item">
+                            <div class="trip-icon"><span class="material-symbols-outlined">beach_access</span></div>
+                            <div class="trip-info">
+                                <div class="trip-name">Beach Getaway</div>
+                                <div class="trip-meta">6 participants · Created 5 days ago</div>
+                            </div>
+                            <span class="trip-status status-collecting">Collecting</span>
+                        </div>
+                        <div class="trip-item">
+                            <div class="trip-icon"><span class="material-symbols-outlined">location_city</span></div>
+                            <div class="trip-info">
+                                <div class="trip-name">City Tour Lahore</div>
+                                <div class="trip-meta">10 participants · Created 2 weeks ago</div>
+                            </div>
+                            <span class="trip-status status-decided">Decided</span>
+                        </div>
+                        <div class="trip-item">
+                            <div class="trip-icon"><span class="material-symbols-outlined">forest</span></div>
+                            <div class="trip-info">
+                                <div class="trip-name">Countryside Retreat</div>
+                                <div class="trip-meta">4 participants · Created 1 month ago</div>
+                            </div>
+                            <span class="trip-status status-decided">Decided</span>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">Recent Activity</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:#16a34a"></div>
+                            <div>
+                                <div class="activity-text">Ahmed voted for <strong>Hunza Valley</strong> in Northern Areas Trip</div>
+                                <div class="activity-time">10 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:#2563eb"></div>
+                            <div>
+                                <div class="activity-text">Sara submitted preference survey for Beach Getaway</div>
+                                <div class="activity-time">1 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:#ea580c"></div>
+                            <div>
+                                <div class="activity-text">3 participants haven't responded to Beach Getaway survey</div>
+                                <div class="activity-time">3 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:#7c3aed"></div>
+                            <div>
+                                <div class="activity-text"><strong>Naran</strong> selected as final destination for City Tour</div>
+                                <div class="activity-time">Yesterday</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background:#2563eb"></div>
+                            <div>
+                                <div class="activity-text">You added 2 new participants to Northern Areas Trip</div>
+                                <div class="activity-time">2 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY TRIPS -->
+            <div class="section" id="section-trips">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                    <div style="font-size:14px; color:#64748b;">Manage all your trips from here.</div>
+                    <button class="create-btn">
+                        <span class="material-symbols-outlined" style="font-size:18px;">add</span> Create New Trip
+                    </button>
+                </div>
+                <div class="panel">
+                    <div class="panel-title" style="margin-bottom:20px;">All Trips</div>
+                    <div class="trip-item">
+                        <div class="trip-icon"><span class="material-symbols-outlined">landscape</span></div>
+                        <div class="trip-info">
+                            <div class="trip-name">Northern Areas Trip</div>
+                            <div class="trip-meta">8 participants · Voting in progress</div>
+                        </div>
+                        <span class="trip-status status-voting">Voting</span>
+                    </div>
+                    <div class="trip-item">
+                        <div class="trip-icon"><span class="material-symbols-outlined">beach_access</span></div>
+                        <div class="trip-info">
+                            <div class="trip-name">Beach Getaway</div>
+                            <div class="trip-meta">6 participants · Collecting preferences</div>
+                        </div>
+                        <span class="trip-status status-collecting">Collecting</span>
+                    </div>
+                    <div class="trip-item">
+                        <div class="trip-icon"><span class="material-symbols-outlined">location_city</span></div>
+                        <div class="trip-info">
+                            <div class="trip-name">City Tour Lahore</div>
+                            <div class="trip-meta">10 participants · Destination decided</div>
+                        </div>
+                        <span class="trip-status status-decided">Decided</span>
+                    </div>
+                    <div class="trip-item">
+                        <div class="trip-icon"><span class="material-symbols-outlined">forest</span></div>
+                        <div class="trip-info">
+                            <div class="trip-name">Countryside Retreat</div>
+                            <div class="trip-meta">4 participants · Destination decided</div>
+                        </div>
+                        <span class="trip-status status-decided">Decided</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTICIPANTS -->
+            <div class="section" id="section-participants">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">Participants</div>
+                        <button class="create-btn">
+                            <span class="material-symbols-outlined" style="font-size:18px;">person_add</span> Add Participant
+                        </button>
+                    </div>
+                    <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+                        <thead>
+                            <tr style="border-bottom:2px solid #e2e8f0; color:#94a3b8; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">
+                                <th style="padding:10px 8px; text-align:left;">Name</th>
+                                <th style="padding:10px 8px; text-align:left;">Email</th>
+                                <th style="padding:10px 8px; text-align:left;">Trip</th>
+                                <th style="padding:10px 8px; text-align:left;">Survey</th>
+                                <th style="padding:10px 8px; text-align:left;">Voted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid #f1f5f9;">
+                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Ahmed Khan</td>
+                                <td style="padding:12px 8px; color:#64748b;">ahmed@email.com</td>
+                                <td style="padding:12px 8px; color:#64748b;">Northern Areas</td>
+                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Done</span></td>
+                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Yes</span></td>
+                            </tr>
+                            <tr style="border-bottom:1px solid #f1f5f9;">
+                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Sara Ali</td>
+                                <td style="padding:12px 8px; color:#64748b;">sara@email.com</td>
+                                <td style="padding:12px 8px; color:#64748b;">Beach Getaway</td>
+                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Done</span></td>
+                                <td style="padding:12px 8px;"><span style="color:#94a3b8;">— Pending</span></td>
+                            </tr>
+                            <tr style="border-bottom:1px solid #f1f5f9;">
+                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Usman Raza</td>
+                                <td style="padding:12px 8px; color:#64748b;">usman@email.com</td>
+                                <td style="padding:12px 8px; color:#64748b;">Beach Getaway</td>
+                                <td style="padding:12px 8px;"><span style="color:#ea580c; font-weight:700;">✗ Pending</span></td>
+                                <td style="padding:12px 8px;"><span style="color:#94a3b8;">— Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Fatima Malik</td>
+                                <td style="padding:12px 8px; color:#64748b;">fatima@email.com</td>
+                                <td style="padding:12px 8px; color:#64748b;">Northern Areas</td>
+                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Done</span></td>
+                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Yes</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- VOTING -->
+            <div class="section" id="section-voting">
+                <div class="panel">
+                    <div class="panel-title" style="margin-bottom:20px;">Voting Results — Northern Areas Trip</div>
+                    <div style="display:flex; flex-direction:column; gap:16px;">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                                <span style="font-size:13.5px; font-weight:600; color:#1e293b;">Hunza Valley</span>
+                                <span style="font-size:13px; font-weight:700; color:#2563eb;">5 votes</span>
+                            </div>
+                            <div style="background:#e2e8f0; border-radius:99px; height:8px;">
+                                <div style="width:62%; background:#2563eb; border-radius:99px; height:8px;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                                <span style="font-size:13.5px; font-weight:600; color:#1e293b;">Swat Valley</span>
+                                <span style="font-size:13px; font-weight:700; color:#7c3aed;">2 votes</span>
+                            </div>
+                            <div style="background:#e2e8f0; border-radius:99px; height:8px;">
+                                <div style="width:25%; background:#7c3aed; border-radius:99px; height:8px;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                                <span style="font-size:13.5px; font-weight:600; color:#1e293b;">Naran Kaghan</span>
+                                <span style="font-size:13px; font-weight:700; color:#ea580c;">1 vote</span>
+                            </div>
+                            <div style="background:#e2e8f0; border-radius:99px; height:8px;">
+                                <div style="width:12%; background:#ea580c; border-radius:99px; height:8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:24px; padding:14px 18px; background:#eff6ff; border-radius:12px; font-size:13px; color:#1d4ed8; font-weight:600; display:flex; align-items:center; gap:8px;">
+                        <span class="material-symbols-outlined" style="font-size:18px;">emoji_events</span>
+                        Leading destination: Hunza Valley (5/8 votes)
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREFERENCES -->
+            <div class="section" id="section-preferences">
+                <div class="panel">
+                    <div class="panel-title" style="margin-bottom:20px;">Preference Summary — Beach Getaway</div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
+                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Budget Range</div>
+                            <div style="font-size:13.5px; color:#1e293b;">Most prefer: <strong>PKR 10,000 – 20,000</strong></div>
+                        </div>
+                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
+                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Trip Duration</div>
+                            <div style="font-size:13.5px; color:#1e293b;">Most prefer: <strong>2–3 days</strong></div>
+                        </div>
+                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
+                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Activities</div>
+                            <div style="font-size:13.5px; color:#1e293b;">Swimming, Hiking, Sightseeing</div>
+                        </div>
+                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
+                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Survey Response</div>
+                            <div style="font-size:13.5px; color:#1e293b;"><strong>3/6</strong> participants responded</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRIP HISTORY -->
+            <div class="section" id="section-reports">
+                <div class="panel">
+                    <div class="panel-title" style="margin-bottom:20px;">Trip History</div>
+                    <div class="trip-item">
+                        <div class="trip-icon"><span class="material-symbols-outlined">location_city</span></div>
+                        <div class="trip-info">
+                            <div class="trip-name">City Tour Lahore</div>
+                            <div class="trip-meta">10 participants · Final destination: Naran · Completed 2 weeks ago</div>
+                        </div>
+                        <span class="trip-status status-decided">Completed</span>
+                    </div>
+                    <div class="trip-item">
+                        <div class="trip-icon"><span class="material-symbols-outlined">forest</span></div>
+                        <div class="trip-info">
+                            <div class="trip-name">Countryside Retreat</div>
+                            <div class="trip-meta">4 participants · Final destination: Murree · Completed 1 month ago</div>
+                        </div>
+                        <span class="trip-status status-decided">Completed</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
