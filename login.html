@@ -2,31 +2,46 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>WanderVote - Login</title>
+    <title>WanderVote - Sign In</title>
     <link rel="stylesheet" href="css/auth.css"/>
 </head>
 <body>
-    <div class="card">
-        <h2>WanderVote</h2>
+    <div class="auth-wrapper">
 
-        <div class="field">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="name@example.com"/>
-        </div>
-
-        <div class="field">
-            <label for="password">Password</label>
-            <div class="pw-wrap">
-                <input type="password" id="password" placeholder="Enter your password"/>
-                <span class="eye" onclick="togglePassword('password', this)">👁</span>
+        
+        <div class="auth-left">
+            <div class="brand-name">Wander<span class="brand-dot">Vote</span></div>
+            <div class="auth-left-body">
+                <div class="auth-left-title">Plan smarter.<br/>Travel together.</div>
+                <div class="auth-left-subtitle">WanderVote makes group trip planning effortless — from destination voting to budget confirmation, all in one place.</div>
             </div>
+            <div class="auth-left-footer">© 2026 WanderVote. All rights reserved.</div>
         </div>
 
-        <button onclick="login()">Sign In</button>
+       
+        <div class="auth-right">
+            <div class="auth-title">Welcome back</div>
+            <div class="auth-subtitle">Sign in to your WanderVote account</div>
 
-        <p>Don't have an account? <a href="signup.html">Create Account</a></p>
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="name@example.com"/>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="pw-wrap">
+                    <input type="password" id="password" placeholder="Enter your password"/>
+                    <span class="eye" onclick="togglePassword('password', this)">👁</span>
+                </div>
+            </div>
+
+            <button class="auth-btn" onclick="login()">Sign In</button>
+
+            <p class="auth-footer">Don't have an account? <a href="signup.html">Create one</a></p>
+        </div>
+
     </div>
-
     <script src="js/auth.js"></script>
 </body>
 </html>

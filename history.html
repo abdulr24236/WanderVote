@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WanderVote - History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <style>
+        .history-card {
+            background: var(--surface-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: var(--radius-xl);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .history-card:hover {
+            border-color: rgba(124,58,237,0.2);
+            box-shadow: var(--shadow-violet);
+            transform: translateY(-2px);
+        }
+
+        .history-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .history-icon .material-symbols-outlined { font-size: 26px; }
+
+        .stat-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .strip-card {
+            background: var(--surface-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: var(--radius-xl);
+            padding: 20px 22px;
+            border-left: 4px solid transparent;
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <h1>WanderVote</h1>
+        <p>Trip Manager Portal</p>
+    </div>
+
+    <nav class="sidebar-nav">
+        <span class="nav-label">Main</span>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">grid_view</span> Overview
+        </a>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">flight_takeoff</span> My Trips
+        </a>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">timeline</span> Trip Progress
+        </a>
+        <a class="nav-item" href="dashboard.html">
+            <span class="material-symbols-outlined">group</span> Participants
+        </a>
+
+        <span class="nav-label">Manage</span>
+        <a class="nav-item" href="voting.html">
+            <span class="material-symbols-outlined">how_to_vote</span> Voting
+        </a>
+        <a class="nav-item active">
+            <span class="material-symbols-outlined">history</span> History
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-card">
+            <div class="avatar" id="avatarInitial">TM</div>
+            <div class="user-details">
+                <div class="user-name" id="sidebarName">Trip Manager</div>
+                <div class="user-role">Trip Manager</div>
+            </div>
+            <span class="logout-btn material-symbols-outlined" onclick="logout()" title="Logout">logout</span>
+        </div>
+    </div>
+</div>
+
+
+<div class="main">
+
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-title">Trip History</div>
+            <div class="topbar-badge" id="tripCountBadge">Loading...</div>
+        </div>
+        <div class="topbar-right">
+            <button class="topbar-icon-btn">
+                <span class="material-symbols-outlined">search</span>
+            </button>
+            <button class="btn-outline" style="font-size:12px; padding:8px 14px;">
+                <span class="material-symbols-outlined" style="font-size:16px;">download</span> Export Report
+            </button>
+            <div class="topbar-date" id="topbarDate"></div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <div class="page-header">
+            <div>
+                <div class="page-title">Trip History</div>
+                <div class="page-subtitle">Relive your past adventures and review collective decisions.</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:var(--surface-card); border:1px solid rgba(255,255,255,0.5); border-radius:var(--radius-md); padding:8px 14px; backdrop-filter:blur(16px);">
+                <span class="material-symbols-outlined" style="font-size:18px; color:var(--violet-600);">calendar_today</span>
+                <span style="font-size:13px; font-weight:600; color:var(--slate-700);">All Years</span>
+            </div>
+        </div>
+
+
+        <div class="stat-strip">
+            <div class="strip-card" style="border-left-color:var(--violet-500);">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate-400); margin-bottom:8px;">Total Trips</div>
+                <div id="statTotal" style="font-size:32px; font-weight:800; color:var(--slate-900); line-height:1;">—</div>
+                <div style="font-size:12px; color:var(--slate-400); margin-top:4px;">Across all years</div>
+            </div>
+            <div class="strip-card" style="border-left-color:var(--blue-500);">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate-400); margin-bottom:8px;">Completed</div>
+                <div id="statCompleted" style="font-size:32px; font-weight:800; color:var(--slate-900); line-height:1;">—</div>
+                <div style="font-size:12px; color:var(--slate-400); margin-top:4px;">Successfully finished</div>
+            </div>
+            <div class="strip-card" style="border-left-color:var(--green-700);">
+                <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--slate-400); margin-bottom:8px;">Cancelled</div>
+                <div id="statCancelled" style="font-size:32px; font-weight:800; color:var(--slate-900); line-height:1;">—</div>
+                <div style="font-size:12px; color:var(--slate-400); margin-top:4px;">Did not proceed</div>
+            </div>
+        </div>
+
+        <div id="historyList" style="display:flex; flex-direction:column; gap:12px;">
+            <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                <span class="material-symbols-outlined" style="font-size:40px; display:block; margin-bottom:10px;">history</span>
+                Loading trips...
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const BASE_URL = 'http://localhost:8080';
+    const now = new Date();
+    document.getElementById('topbarDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    const user = JSON.parse(localStorage.getItem('wandervote_user') || '{}');
+    if (user.fullName) {
+        document.getElementById('sidebarName').textContent = user.fullName;
+        document.getElementById('avatarInitial').textContent = user.fullName.charAt(0).toUpperCase();
+    }
+
+    const ICON_MAP = {
+        COMPLETED: { icon: 'done_all',      bg: 'var(--green-100)',  color: 'var(--green-700)'  },
+        CANCELLED: { icon: 'cancel',         bg: 'var(--slate-100)',  color: 'var(--slate-500)'  },
+        VOTING:    { icon: 'how_to_vote',    bg: 'var(--blue-100)',   color: 'var(--blue-600)'   },
+        PLANNING:  { icon: 'flight_takeoff', bg: 'var(--violet-100)', color: 'var(--violet-600)' },
+        DRAFT:     { icon: 'edit_note',      bg: 'var(--violet-100)', color: 'var(--violet-600)' },
+        CONFIRMED: { icon: 'check_circle',   bg: 'var(--green-100)',  color: 'var(--green-700)'  },
+    };
+
+    const BADGE_MAP = {
+        COMPLETED: 'badge-confirmed',
+        CANCELLED: 'badge-cancelled',
+        VOTING:    'badge-pending',
+        PLANNING:  'badge-pending',
+        DRAFT:     'badge-pending',
+        CONFIRMED: 'badge-confirmed',
+    };
+
+    async function init() {
+        if (!user.id) return;
+
+        const res = await fetch(`${BASE_URL}/trips/manager/${user.id}`);
+        const trips = await res.json();
+
+        document.getElementById('tripCountBadge').textContent = `${trips.length} Trips`;
+        document.getElementById('statTotal').textContent = trips.length;
+        document.getElementById('statCompleted').textContent = trips.filter(t => t.status === 'COMPLETED').length;
+        document.getElementById('statCancelled').textContent = trips.filter(t => t.status === 'CANCELLED').length;
+
+        const enriched = await Promise.all(trips.map(async (trip) => {
+            let participants = 0;
+            try {
+                const countRes = await fetch(`${BASE_URL}/participants/trip/${trip.id}/count`);
+                participants = await countRes.json();
+            } catch {}
+            return { ...trip, participants };
+        }));
+
+        renderCards(enriched);
+    }
+
+    function renderCards(trips) {
+        const list = document.getElementById('historyList');
+
+        if (!trips.length) {
+            list.innerHTML = `
+                <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                    <span class="material-symbols-outlined" style="font-size:40px; display:block; margin-bottom:10px;">history</span>
+                    No trips found.
+                </div>`;
+            return;
+        }
+
+        list.innerHTML = trips.map(trip => {
+            const status = trip.status || 'PLANNING';
+            const { icon, bg, color } = ICON_MAP[status] || ICON_MAP['PLANNING'];
+            const badgeClass = BADGE_MAP[status] || 'badge-pending';
+            const statusLabel = status.charAt(0) + status.slice(1).toLowerCase().replace('_', ' ');
+
+            return `
+                <div class="history-card">
+                    <div style="display:flex; align-items:center; gap:16px; flex:1;">
+                        <div class="history-icon" style="background:${bg}; color:${color};">
+                            <span class="material-symbols-outlined">${icon}</span>
+                        </div>
+                        <div>
+                            <div style="font-size:16px; font-weight:800; color:var(--slate-900); margin-bottom:4px;">${trip.name}</div>
+                            <div style="display:flex; align-items:center; gap:6px; color:var(--slate-400);">
+                                <span class="material-symbols-outlined" style="font-size:15px;">info</span>
+                                <span style="font-size:12.5px; font-weight:600;">${trip.description || 'No description'}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:32px;">
+                        <div style="text-align:center;">
+                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-400); margin-bottom:2px;">Participants</div>
+                            <div style="font-size:15px; font-weight:800; color:var(--slate-800);">${trip.participants}</div>
+                        </div>
+                        <div style="text-align:center;">
+                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-400); margin-bottom:2px;">Nights</div>
+                            <div style="font-size:15px; font-weight:800; color:var(--slate-800);">${trip.numNights || '—'}</div>
+                        </div>
+                        <span class="badge ${badgeClass}">${statusLabel}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function logout() {
+        localStorage.removeItem('wandervote_user');
+        window.location.href = 'login.html';
+    }
+
+    init();
+</script>
+</body>
+</html>

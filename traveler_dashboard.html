@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WanderVote - Traveler Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <style>
+    .btn-danger-sm {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 14px;
+        background: transparent;
+        border: 1.5px solid #ef4444;
+        color: #ef4444;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .btn-danger-sm:hover {
+        background: #ef4444;
+        color: #fff;
+    }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+
+<div class="sidebar">
+    <div class="sidebar-brand">
+        <h1>WanderVote</h1>
+        <p>Traveler Portal</p>
+    </div>
+
+    <nav class="sidebar-nav">
+        <span class="nav-label">Main</span>
+        <a class="nav-item active" onclick="showSection('notifications', this)">
+            <span class="material-symbols-outlined">notifications</span> Notifications
+        </a>
+        <a class="nav-item" onclick="showSection('trips', this)">
+            <span class="material-symbols-outlined">flight_takeoff</span> My Trips
+        </a>
+        <a class="nav-item" onclick="showSection('preferences', this)">
+            <span class="material-symbols-outlined">assignment</span> Submit Preferences
+        </a>
+        <a class="nav-item" onclick="showSection('vote', this)">
+            <span class="material-symbols-outlined">how_to_vote</span> Vote
+        </a>
+        <a class="nav-item" onclick="showSection('expenses', this)">
+            <span class="material-symbols-outlined">receipt_long</span> My Expenses
+        </a>
+        <a class="nav-item" onclick="showSection('reviews', this)">
+            <span class="material-symbols-outlined">star</span> Reviews
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-card">
+            <div class="avatar" id="avatarInitial">T</div>
+            <div class="user-details">
+                <div class="user-name" id="sidebarName">Traveler</div>
+                <div class="user-role">Traveler</div>
+            </div>
+            <span class="logout-btn material-symbols-outlined" onclick="logout()" title="Logout">logout</span>
+        </div>
+    </div>
+</div>
+
+
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-title" id="pageTitle">Notifications</div>
+            <div class="topbar-badge" id="unreadBadge">Loading...</div>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-date" id="topbarDate"></div>
+        </div>
+    </div>
+
+    <div class="content">
+
+
+        <div class="section active" id="section-notifications">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Your Notifications</div>
+                    <div class="page-subtitle">Trip updates, voting alerts and your trip notifications.</div>
+                </div>
+                <button class="btn-outline" style="font-size:12px; padding:8px 14px;" onclick="markAllRead()">
+                    <span class="material-symbols-outlined" style="font-size:16px;">done_all</span> Mark all read
+                </button>
+            </div>
+
+            <div id="notifications-list" style="display:flex; flex-direction:column; gap:12px;">
+                <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                    <span class="material-symbols-outlined" style="font-size:40px; display:block; margin-bottom:10px;">notifications_none</span>
+                    Loading notifications...
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section" id="section-trips">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">My Trips</div>
+                    <div class="page-subtitle">Trips you have joined.</div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-body" style="padding:0;" id="trips-list">
+                    <div style="text-align:center; color:var(--slate-400); padding:24px;">Loading trips...</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section" id="section-preferences">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Submit Preferences</div>
+                    <div class="page-subtitle">Tell us your budget, duration and activity preferences.</div>
+                </div>
+            </div>
+            <div id="preferences-content">
+                <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                    <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">assignment</span>
+                    Loading your trips...
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="section-vote" style="overflow-y:auto;">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Vote on Destination</div>
+                    <div class="page-subtitle">Cast your vote for your preferred destination.</div>
+                </div>
+            </div>
+            <div id="vote-content">
+                <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                    <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">how_to_vote</span>
+                    Loading...
+                </div>
+            </div>
+        </div>
+
+
+        <div class="section" id="section-expenses">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">My Expenses</div>
+                    <div class="page-subtitle">Track your spending during confirmed trips.</div>
+                </div>
+            </div>
+            <div id="expenses-content">
+                <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                    <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">receipt_long</span>
+                    Loading...
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section" id="section-reviews">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">Reviews</div>
+                    <div class="page-subtitle">Share your experience from completed trips.</div>
+                </div>
+            </div>
+            <div id="reviews-content">
+                <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                    <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">star</span>
+                    Loading...
+                </div>
+            </div>
+        </div>
+
+    </div> 
+</div> 
+
+<script>
+    const BASE_URL = 'http://localhost:8080';
+
+    const now = new Date();
+    document.getElementById('topbarDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+
+    const user = JSON.parse(localStorage.getItem('wandervote_user') || '{}');
+    if (!user.id || user.role !== 'TRAVELER') {
+        window.location.href = 'LOGIN.html';
+    }
+    if (user.fullName) {
+        document.getElementById('sidebarName').textContent = user.fullName;
+        document.getElementById('avatarInitial').textContent = user.fullName.charAt(0).toUpperCase();
+    }
+
+    function showSection(name, el) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('section-' + name).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        if (el) el.classList.add('active');
+        const titles = {
+            notifications: 'Notifications',
+            trips: 'My Trips',
+            preferences: 'Submit Preferences',
+            vote: 'Vote on Destination',
+            expenses: 'My Expenses',
+            reviews: 'Reviews'
+        };
+        document.getElementById('pageTitle').textContent = titles[name] || name;
+        if (name === 'trips') loadTrips();
+        if (name === 'preferences') loadPreferencesSection();
+        if (name === 'vote') loadVoteSection();
+        if (name === 'expenses') loadExpensesSection();
+        if (name === 'reviews') loadReviewsSection();
+    }
+
+    async function loadNotifications() {
+        if (!user.id) return;
+        try {
+            const res = await fetch(`${BASE_URL}/notifications/user/${user.id}`);
+            const notifications = await res.json();
+
+            const unread = notifications.filter(n => !n.read).length;
+            document.getElementById('unreadBadge').textContent = unread > 0 ? `${unread} Unread` : 'All Read';
+
+            const list = document.getElementById('notifications-list');
+
+            if (!notifications.length) {
+                list.innerHTML = `
+                    <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                        <span class="material-symbols-outlined" style="font-size:40px; display:block; margin-bottom:10px;">notifications_none</span>
+                        No notifications yet.
+                    </div>`;
+                return;
+            }
+
+            notifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            list.innerHTML = notifications.map(n => {
+                let actionButton = '';
+                if (n.message.includes('Voting') || n.message.includes('voting')) {
+                    actionButton = `
+                        <button onclick="showSection('vote', null); markRead(${n.id})"
+                                style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px;
+                                       background:var(--blue-600); color:#fff; border:none;
+                                       border-radius:var(--radius-md); font-size:12px; font-weight:700;
+                                       cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif;">
+                            <span class="material-symbols-outlined" style="font-size:14px;">how_to_vote</span>
+                            Vote Now
+                        </button>`;
+                } else if (n.message.includes('join') || n.message.includes('adventure')) {
+                    actionButton = `
+                        <button onclick="joinTrip(${n.tripId}, ${n.id})"
+                                style="display:inline-flex; align-items:center; gap:6px; padding:6px 14px;
+                                       background:var(--green-700); color:#fff; border:none;
+                                       border-radius:var(--radius-md); font-size:12px; font-weight:700;
+                                       cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif;">
+                            <span class="material-symbols-outlined" style="font-size:14px;">add_circle</span>
+                            Join Trip
+                        </button>`;
+                }
+
+                return `
+                    <div style="background:${n.read ? 'var(--surface-card)' : 'var(--violet-50)'};
+                         border:1px solid ${n.read ? 'rgba(255,255,255,0.5)' : 'rgba(124,58,237,0.2)'};
+                         border-radius:var(--radius-xl); padding:20px 24px; box-shadow:var(--shadow-sm);">
+                        <div style="display:flex; align-items:flex-start; gap:14px;">
+                            <div style="width:40px; height:40px; border-radius:50%;
+                                 background:${n.read ? 'var(--slate-100)' : 'var(--violet-100)'};
+                                 display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                <span class="material-symbols-outlined" style="font-size:20px; color:${n.read ? 'var(--slate-400)' : 'var(--violet-600)'};">
+                                    notifications
+                                </span>
+                            </div>
+                            <div style="flex:1;">
+                                <div style="font-size:14px; font-weight:${n.read ? '500' : '700'}; color:var(--slate-800); line-height:1.5; margin-bottom:8px;">
+                                    ${n.message}
+                                </div>
+                                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                                    <div style="font-size:12px; color:var(--slate-400);">${formatDate(n.createdAt)}</div>
+                                    <div style="display:flex; gap:8px; align-items:center;">
+                                        ${actionButton}
+                                        ${!n.read ? `
+                                            <button onclick="markRead(${n.id})"
+                                                    style="padding:6px 14px; background:transparent; border:1.5px solid var(--slate-200);
+                                                           border-radius:var(--radius-md); font-size:12px; font-weight:600;
+                                                           color:var(--slate-500); cursor:pointer;">
+                                                Mark read
+                                            </button>
+                                        ` : `<span style="font-size:11px; color:var(--slate-300); font-weight:600;">Read</span>`}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        } catch(e) {
+            console.error('Error loading notifications:', e);
+        }
+    }
+
+    async function markRead(notificationId) {
+        await fetch(`${BASE_URL}/notifications/read/${notificationId}`, { method: 'PUT' });
+        loadNotifications();
+    }
+
+    async function markAllRead() {
+        if (!user.id) return;
+        const res = await fetch(`${BASE_URL}/notifications/user/${user.id}`);
+        const notifications = await res.json();
+        await Promise.all(
+            notifications.filter(n => !n.read).map(n =>
+                fetch(`${BASE_URL}/notifications/read/${n.id}`, { method: 'PUT' })
+            )
+        );
+        loadNotifications();
+    }
+
+    async function loadTrips() {
+        if (!user.id) return;
+        try {
+            const res = await fetch(`${BASE_URL}/participants/user/${user.id}`);
+            const list = document.getElementById('trips-list');
+            if (!res.ok) {
+                list.innerHTML = '<div style="text-align:center; color:var(--slate-400); padding:24px;">No trips found.</div>';
+                return;
+            }
+            const participants = await res.json();
+            if (!participants.length) {
+                list.innerHTML = '<div style="text-align:center; color:var(--slate-400); padding:24px;">You have not joined any trips yet.</div>';
+                return;
+            }
+            const tripDetails = await Promise.all(
+                participants.map(p => fetch(`${BASE_URL}/trips/${p.tripId}`).then(r => r.json()))
+            );
+            list.innerHTML = tripDetails.map(trip => `
+                <div class="trip-item" style="padding:16px 20px; display:flex; align-items:center; gap:12px;">
+                    <div class="trip-icon"><span class="material-symbols-outlined">flight_takeoff</span></div>
+                    <div class="trip-info" style="flex:1;">
+                        <div class="trip-name">${trip.name}</div>
+                        <div class="trip-meta">${trip.departureCity || '—'} · ${trip.departureDate || '—'}</div>
+                    </div>
+                    <span class="badge badge-${getBadgeClass(trip.status)}">${trip.status.replace(/_/g, ' ')}</span>
+                    <button class="btn-danger-sm" onclick="leaveTrip(${trip.id})">
+                        <span class="material-symbols-outlined" style="font-size:15px;">exit_to_app</span>
+                        Leave Trip
+                    </button>
+                </div>
+            `).join('');
+        } catch(e) {
+            document.getElementById('trips-list').innerHTML = '<div style="text-align:center; color:var(--slate-400); padding:24px;">Error loading trips.</div>';
+        }
+    }
+
+    function getBadgeClass(status) {
+        const map = {
+            'DRAFT': 'planning', 'COLLECTING': 'collecting', 'VOTING': 'voting',
+            'CONFIRMED': 'confirmed', 'CANCELLED': 'cancelled', 'PENDING_APPROVAL': 'planning',
+            'COMPLETED': 'confirmed'
+        };
+        return map[status] || 'planning';
+    }
+
+    async function joinTrip(tripId, notificationId) {
+        if (!user.id) return;
+        try {
+            await fetch(`${BASE_URL}/participants/add?tripId=${tripId}&userId=${user.id}`, { method: 'POST' });
+            await markRead(notificationId);
+            alert('✅ You have joined the trip! Please submit your preferences.');
+        } catch(e) {
+            alert('Error joining trip. Please try again.');
+        }
+    }
+
+    async function leaveTrip(tripId) {
+        const confirmed = confirm('Are you sure you want to leave this trip? This cannot be undone.');
+        if (!confirmed) return;
+
+        try {
+            const res = await fetch(`${BASE_URL}/participants/leave/${tripId}/${user.id}`, {
+                method: 'DELETE'
+            });
+            const msg = await res.text();
+
+            if (res.ok && msg === 'You have successfully left the trip') {
+                alert('You have left the trip.');
+                loadTrips(); 
+            } else {
+                alert(msg || 'Error leaving trip.');
+            }
+        } catch(e) {
+            console.error('Error leaving trip:', e);
+            alert('Error leaving trip. Please try again.');
+        }
+    }
+
+    async function loadVoteSection() {
+        if (!user.id) return;
+        const container = document.getElementById('vote-content');
+
+        try {
+            const partRes = await fetch(`${BASE_URL}/participants/user/${user.id}`);
+            const participants = await partRes.json();
+
+            const votingTrips = [];
+            for (const p of participants) {
+                const tripRes = await fetch(`${BASE_URL}/trips/${p.tripId}`);
+                const trip = await tripRes.json();
+                if (trip.status === 'VOTING') votingTrips.push(trip);
+            }
+
+            if (!votingTrips.length) {
+                container.innerHTML = `
+                    <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                        <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">how_to_vote</span>
+                        No trips currently in voting phase.
+                    </div>`;
+                return;
+            }
+
+            const trip = votingTrips[0];
+            const currentRerun = trip.currentRerun || 1;
+
+            const recRes = await fetch(`${BASE_URL}/recommendations/${trip.id}`);
+            const recommendations = await recRes.json();
+
+            const voteRes = await fetch(`${BASE_URL}/voting/results/${trip.id}/${currentRerun}`);
+            const voteResults = await voteRes.json();
+
+            container.innerHTML = `
+                <div class="panel" style="margin-bottom:20px; padding:20px 24px;">
+                    <div style="font-size:16px; font-weight:800; color:var(--slate-900);">${trip.name}</div>
+                    <div style="font-size:13px; color:var(--slate-400);">${trip.departureCity} · Round ${currentRerun}</div>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    ${recommendations.map(rec => {
+                        const dest = rec.destination;
+                        const votes = voteResults[dest.id] || 0;
+                        const score = rec.score;
+                        return `
+                            <div class="panel" style="padding:20px 24px; display:flex; align-items:center; gap:20px;">
+                                <div style="flex:1;">
+                                    <div style="font-size:15px; font-weight:800; color:var(--slate-900); margin-bottom:4px;">${dest.name}</div>
+                                    <div style="font-size:12px; color:var(--slate-400);">${dest.city}, ${dest.province} · ${dest.distanceFromLahore}km · ⭐ ${dest.rating}</div>
+                                    <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+                                        ${(rec.reasons || []).slice(0, 2).map(r => `
+                                            <span style="background:var(--violet-50); color:var(--violet-700); font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px;">${r}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div style="text-align:center; min-width:60px;">
+                                    <div style="font-size:24px; font-weight:800; color:var(--violet-600);">${score}</div>
+                                    <div style="font-size:10px; color:var(--slate-400);">Score</div>
+                                </div>
+                                <div style="text-align:center; min-width:60px;">
+                                    <div style="font-size:24px; font-weight:800; color:var(--slate-700);">${votes}</div>
+                                    <div style="font-size:10px; color:var(--slate-400);">Votes</div>
+                                </div>
+                                <button onclick="castVote(${trip.id}, ${dest.id})"
+                                        style="padding:10px 20px; background:var(--violet-600); color:#fff;
+                                               border:none; border-radius:var(--radius-md); font-size:13px;
+                                               font-weight:700; cursor:pointer; font-family:'Plus Jakarta Sans',sans-serif;
+                                               white-space:nowrap;">
+                                    Vote
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        } catch(e) {
+            console.error(e);
+            container.innerHTML = '<div style="text-align:center; color:var(--red-500); padding:24px;">Error loading voting.</div>';
+        }
+    }
+
+    async function castVote(tripId, destinationId) {
+        try {
+            await fetch(`${BASE_URL}/voting/cast?tripId=${tripId}&userId=${user.id}&destinationId=${destinationId}`, { method: 'POST' });
+            alert('✅ Vote cast successfully!');
+            loadVoteSection();
+        } catch(e) {
+            alert('Error casting vote.');
+        }
+    }
+
+    async function loadPreferencesSection() {
+        if (!user.id) return;
+        const container = document.getElementById('preferences-content');
+
+        try {
+            const partRes = await fetch(`${BASE_URL}/participants/user/${user.id}`);
+            const participants = await partRes.json();
+
+            if (!participants.length) {
+                container.innerHTML = `
+                    <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                        <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">assignment</span>
+                        You have not joined any trips yet.
+                    </div>`;
+                return;
+            }
+
+            const tripDetails = await Promise.all(
+                participants.map(p => fetch(`${BASE_URL}/trips/${p.tripId}`).then(r => r.json()))
+            );
+
+            const activeTrips = tripDetails.filter(t =>
+                t.status === 'DRAFT' || t.status === 'COLLECTING' || t.status === 'VOTING'
+            );
+
+            if (!activeTrips.length) {
+                container.innerHTML = `
+                    <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                        <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">assignment</span>
+                        No active trips requiring preferences right now.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = await Promise.all(activeTrips.map(async trip => {
+                let existing = null;
+                try {
+                    const prefRes = await fetch(`${BASE_URL}/preferences/trip/${trip.id}/user/${user.id}`);
+                    if (prefRes.ok) {
+                        const text = await prefRes.text();
+                        if (text) existing = JSON.parse(text);
+                    }
+                } catch {}
+
+                if (existing && existing.id) {
+                    return `
+                        <div class="panel" style="margin-bottom:20px; padding:24px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                <div style="font-size:16px; font-weight:800; color:var(--slate-900);">${trip.name}</div>
+                                <span style="background:var(--green-100); color:var(--green-700); font-size:12px; font-weight:700; padding:4px 12px; border-radius:20px;">✓ Preferences Submitted</span>
+                            </div>
+                            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+                                <div style="background:var(--slate-50); border-radius:var(--radius-md); padding:12px;">
+                                    <div style="font-size:11px; font-weight:700; color:var(--slate-400); text-transform:uppercase; margin-bottom:4px;">Budget Range</div>
+                                    <div style="font-size:14px; font-weight:700; color:var(--slate-900);">PKR ${existing.budgetMin.toLocaleString()} — ${existing.budgetMax.toLocaleString()}</div>
+                                </div>
+                                <div style="background:var(--slate-50); border-radius:var(--radius-md); padding:12px;">
+                                    <div style="font-size:11px; font-weight:700; color:var(--slate-400); text-transform:uppercase; margin-bottom:4px;">Duration</div>
+                                    <div style="font-size:14px; font-weight:700; color:var(--slate-900);">${existing.preferredDuration} Nights</div>
+                                </div>
+                                <div style="background:var(--slate-50); border-radius:var(--radius-md); padding:12px;">
+                                    <div style="font-size:11px; font-weight:700; color:var(--slate-400); text-transform:uppercase; margin-bottom:4px;">Activities</div>
+                                    <div style="font-size:14px; font-weight:700; color:var(--slate-900);">${existing.preferredActivities || '—'}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="panel" style="margin-bottom:20px; padding:24px;">
+                        <div style="font-size:16px; font-weight:800; color:var(--slate-900); margin-bottom:4px;">${trip.name}</div>
+                        <div style="font-size:13px; color:var(--slate-400); margin-bottom:20px;">${trip.departureCity} · ${trip.departureDate || '—'} · ${trip.numNights} nights</div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+                            <div>
+                                <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px;">Min Budget (PKR)</label>
+                                <input type="number" id="budgetMin_${trip.id}" placeholder="e.g. 5000" min="0"
+                                       style="width:100%; padding:12px 16px; border:1.5px solid #e2e8f0; border-radius:12px; font-size:14px; font-family:'Plus Jakarta Sans',sans-serif;"/>
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px;">Max Budget (PKR)</label>
+                                <input type="number" id="budgetMax_${trip.id}" placeholder="e.g. 15000" min="0"
+                                       style="width:100%; padding:12px 16px; border:1.5px solid #e2e8f0; border-radius:12px; font-size:14px; font-family:'Plus Jakarta Sans',sans-serif;"/>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px;">Preferred Duration (Nights)</label>
+                            <input type="number" id="duration_${trip.id}" placeholder="e.g. 4" min="1" max="30"
+                                   style="width:100%; padding:12px 16px; border:1.5px solid #e2e8f0; border-radius:12px; font-size:14px; font-family:'Plus Jakarta Sans',sans-serif;"/>
+                        </div>
+
+                        <div style="margin-bottom:20px;">
+                            <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px;">Preferred Activities</label>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                                ${['Hiking', 'Trekking', 'Sightseeing', 'Historical', 'Adventure', 'Snow', 'Beach', 'Desert', 'Photography'].map(activity => `
+                                    <label style="display:flex; align-items:center; gap:6px; padding:6px 12px; background:var(--slate-50); border:1.5px solid var(--slate-200); border-radius:20px; cursor:pointer; font-size:12px; font-weight:600; color:var(--slate-700);">
+                                        <input type="checkbox" class="activity_${trip.id}" value="${activity.toLowerCase()}" style="accent-color:var(--violet-600);"/>
+                                        ${activity}
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <button onclick="submitPreferences(${trip.id})"
+                                style="width:100%; padding:14px; background:var(--violet-600); color:#fff;
+                                       border:none; border-radius:12px; font-size:14px; font-weight:700;
+                                       font-family:'Plus Jakarta Sans',sans-serif; cursor:pointer;">
+                            Submit Preferences
+                        </button>
+                    </div>
+                `;
+            })).then(parts => parts.join(''));
+
+        } catch(e) {
+            console.error(e);
+            container.innerHTML = '<div style="text-align:center; color:var(--red-500); padding:24px;">Error loading preferences.</div>';
+        }
+    }
+
+    async function submitPreferences(tripId) {
+        const budgetMin = parseInt(document.getElementById(`budgetMin_${tripId}`).value);
+        const budgetMax = parseInt(document.getElementById(`budgetMax_${tripId}`).value);
+        const duration = parseInt(document.getElementById(`duration_${tripId}`).value);
+        const activities = [...document.querySelectorAll(`.activity_${tripId}:checked`)].map(cb => cb.value).join(', ');
+
+        if (!budgetMin || !budgetMax || !duration) { alert('Please fill in all fields'); return; }
+        if (budgetMin >= budgetMax) { alert('Max budget must be greater than min budget'); return; }
+
+        try {
+            const res = await fetch(`${BASE_URL}/preferences/submit`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    tripId, userId: user.id, budgetMin, budgetMax,
+                    preferredDuration: duration, preferredActivities: activities
+                })
+            });
+            await res.json();
+            alert('✅ Preferences submitted successfully!');
+            loadPreferencesSection();
+        } catch(e) {
+            alert('Error submitting preferences.');
+        }
+    }
+
+
+    async function loadExpensesSection() {
+        if (!user.id) return;
+        const container = document.getElementById('expenses-content');
+
+        try {
+            const partRes = await fetch(`${BASE_URL}/participants/user/${user.id}`);
+            const participants = await partRes.json();
+
+            const confirmedTrips = [];
+            for (const p of participants) {
+                const tripRes = await fetch(`${BASE_URL}/trips/${p.tripId}`);
+                const trip = await tripRes.json();
+                if (trip.status === 'CONFIRMED' || trip.status === 'COMPLETED') {
+                    confirmedTrips.push(trip);
+                }
+            }
+
+            if (!confirmedTrips.length) {
+                container.innerHTML = `
+                    <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                        <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">receipt_long</span>
+                        No confirmed trips yet. Expenses can be added once a trip is confirmed.
+                    </div>`;
+                return;
+            }
+
+            const sections = await Promise.all(confirmedTrips.map(async trip => {
+                const expRes = await fetch(`${BASE_URL}/expenses/trip/${trip.id}/user/${user.id}`);
+                const expenses = await expRes.json();
+                const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+
+                return `
+                    <div class="panel" style="margin-bottom:24px; padding:24px;">
+                        <!-- Trip Header -->
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                            <div>
+                                <div style="font-size:16px; font-weight:800; color:var(--slate-900);">${trip.name}</div>
+                                <div style="font-size:13px; color:var(--slate-400);">${trip.departureCity} · ${trip.departureDate || '—'}</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-400); margin-bottom:2px;">Total Spent</div>
+                                <div style="font-size:22px; font-weight:800; color:var(--violet-600);">PKR ${total.toLocaleString()}</div>
+                            </div>
+                        </div>
+
+                        <!-- Add Expense Form -->
+                        <div style="background:var(--slate-50); border-radius:var(--radius-lg); padding:16px; margin-bottom:20px;">
+                            <div style="font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:12px;">Add New Expense</div>
+                            <div style="display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:end;">
+                                <div>
+                                    <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:6px;">Description</label>
+                                    <input type="text" id="expDesc_${trip.id}" placeholder="e.g. Lunch at hotel"
+                                           style="width:100%; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif;"/>
+                                </div>
+                                <div>
+                                    <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:6px;">Amount (PKR)</label>
+                                    <input type="number" id="expAmount_${trip.id}" placeholder="e.g. 800" min="1"
+                                           style="width:140px; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px; font-size:13px; font-family:'Plus Jakarta Sans',sans-serif;"/>
+                                </div>
+                                <button onclick="addExpense(${trip.id})"
+                                        style="padding:10px 18px; background:var(--violet-600); color:#fff; border:none;
+                                               border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;
+                                               font-family:'Plus Jakarta Sans',sans-serif; white-space:nowrap;">
+                                    + Add
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Expense List -->
+                        <div id="expList_${trip.id}">
+                            ${expenses.length ? expenses.map(e => `
+                                <div style="display:flex; align-items:center; justify-content:space-between;
+                                     padding:12px 0; border-bottom:1px solid var(--slate-100);">
+                                    <div style="display:flex; align-items:center; gap:12px;">
+                                        <div style="width:36px; height:36px; background:var(--violet-50); border-radius:50%;
+                                             display:flex; align-items:center; justify-content:center;">
+                                            <span class="material-symbols-outlined" style="font-size:18px; color:var(--violet-600);">receipt</span>
+                                        </div>
+                                        <div>
+                                            <div style="font-size:14px; font-weight:600; color:var(--slate-800);">${e.description}</div>
+                                            <div style="font-size:11px; color:var(--slate-400);">${formatDate(e.createdAt)}</div>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:16px;">
+                                        <div style="font-size:15px; font-weight:800; color:var(--slate-900);">PKR ${e.amount.toLocaleString()}</div>
+                                        <button onclick="deleteExpense(${e.id}, ${trip.id})"
+                                                style="padding:4px 8px; background:var(--red-50); border:1px solid var(--red-200);
+                                                       border-radius:8px; cursor:pointer; color:var(--red-500);">
+                                            <span class="material-symbols-outlined" style="font-size:16px;">delete</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('') : `
+                                <div style="text-align:center; color:var(--slate-400); padding:24px; font-size:13px;">
+                                    No expenses added yet.
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }));
+
+            container.innerHTML = sections.join('');
+
+        } catch(e) {
+            console.error(e);
+            container.innerHTML = '<div style="text-align:center; color:var(--red-500); padding:24px;">Error loading expenses.</div>';
+        }
+    }
+
+    async function addExpense(tripId) {
+        const description = document.getElementById(`expDesc_${tripId}`).value.trim();
+        const amount = parseFloat(document.getElementById(`expAmount_${tripId}`).value);
+
+        if (!description) { alert('Please enter a description'); return; }
+        if (!amount || amount <= 0) { alert('Please enter a valid amount'); return; }
+
+        try {
+            const res = await fetch(`${BASE_URL}/expenses/add`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tripId, userId: user.id, description, amount })
+            });
+            if (res.ok) {
+                document.getElementById(`expDesc_${tripId}`).value = '';
+                document.getElementById(`expAmount_${tripId}`).value = '';
+                loadExpensesSection();
+            } else {
+                alert('Error adding expense.');
+            }
+        } catch(e) {
+            alert('Error adding expense.');
+        }
+    }
+
+    async function deleteExpense(expenseId, tripId) {
+        if (!confirm('Delete this expense?')) return;
+        try {
+            await fetch(`${BASE_URL}/expenses/${expenseId}/user/${user.id}`, { method: 'DELETE' });
+            loadExpensesSection();
+        } catch(e) {
+            alert('Error deleting expense.');
+        }
+    }
+
+
+    async function loadReviewsSection() {
+        if (!user.id) return;
+        const container = document.getElementById('reviews-content');
+        try {
+            const partRes = await fetch(`${BASE_URL}/participants/user/${user.id}`);
+            const participants = await partRes.json();
+
+            const completedTrips = [];
+            for (const p of participants) {
+                const tripRes = await fetch(`${BASE_URL}/trips/${p.tripId}`);
+                const trip = await tripRes.json();
+                if (trip.status === 'COMPLETED') completedTrips.push(trip);
+            }
+
+            if (!completedTrips.length) {
+                container.innerHTML = `
+                    <div style="text-align:center; color:var(--slate-400); padding:48px;">
+                        <span class="material-symbols-outlined" style="font-size:48px; display:block; margin-bottom:12px;">star</span>
+                        No completed trips yet. Reviews can be written after a trip is completed.
+                    </div>`;
+                return;
+            }
+
+            const sections = await Promise.all(completedTrips.map(async trip => {
+                const revRes = await fetch(`${BASE_URL}/reviews/trip/${trip.id}`);
+                const allReviews = await revRes.json();
+                const myReviews = allReviews.filter(r => r.userId === user.id);
+
+                return `
+                    <div class="panel" style="margin-bottom:24px; padding:24px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                            <div>
+                                <div style="font-size:16px; font-weight:800; color:var(--slate-900);">${trip.name}</div>
+                                <div style="font-size:13px; color:var(--slate-400);">${trip.departureCity} · ${trip.departureDate || '—'}</div>
+                            </div>
+                            <span style="background:var(--green-100); color:var(--green-700); font-size:12px; font-weight:700; padding:4px 12px; border-radius:20px;">✓ Completed</span>
+                        </div>
+
+                        <div style="background:var(--slate-50); border-radius:var(--radius-lg); padding:16px; margin-bottom:20px;">
+                            <div style="font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:12px;">Write a Review</div>
+                            <div style="margin-bottom:12px;">
+                                <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:8px;">Rating</label>
+                                <div style="display:flex; gap:6px;" id="stars_${trip.id}">
+                                    ${[1,2,3,4,5].map(star => `
+                                        <span onclick="setRating(${trip.id}, ${star})"
+                                              id="star_${trip.id}_${star}"
+                                              style="font-size:28px; cursor:pointer; color:var(--slate-300); transition:color 0.15s;">★</span>
+                                    `).join('')}
+                                </div>
+                                <input type="hidden" id="rating_${trip.id}" value="0"/>
+                            </div>
+                            <div style="margin-bottom:12px;">
+                                <label style="display:block; font-size:11px; font-weight:700; text-transform:uppercase; color:var(--slate-500); margin-bottom:6px;">Comment</label>
+                                <textarea id="reviewComment_${trip.id}" placeholder="Share your experience..."
+                                          style="width:100%; padding:10px 14px; border:1.5px solid #e2e8f0; border-radius:10px;
+                                                 font-size:13px; font-family:'Plus Jakarta Sans',sans-serif; resize:vertical; min-height:80px;"></textarea>
+                            </div>
+                            <input type="hidden" id="destId_${trip.id}" value="${trip.destinationId || 0}"/>
+                            <button onclick="submitReview(${trip.id})"
+                                    style="padding:10px 20px; background:var(--violet-600); color:#fff; border:none;
+                                           border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;
+                                           font-family:'Plus Jakarta Sans',sans-serif;">
+                                Submit Review
+                            </button>
+                        </div>
+
+                        <div>
+                            <div style="font-size:13px; font-weight:700; color:var(--slate-700); margin-bottom:12px;">My Reviews (${myReviews.length})</div>
+                            ${myReviews.length ? myReviews.map(r => `
+                                <div style="padding:14px; background:var(--surface-card); border:1px solid rgba(255,255,255,0.5);
+                                     border-radius:var(--radius-lg); margin-bottom:10px;">
+                                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+                                        <div style="color:#f59e0b; font-size:18px; letter-spacing:2px;">
+                                            ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+                                        </div>
+                                        <div style="display:flex; align-items:center; gap:10px;">
+                                            <div style="font-size:11px; color:var(--slate-400);">${formatDate(r.createdAt)}</div>
+                                            <button onclick="deleteReview(${r.id}, ${trip.id})"
+                                                    style="padding:4px 8px; background:var(--red-50); border:1px solid var(--red-200);
+                                                           border-radius:8px; cursor:pointer; color:var(--red-500);">
+                                                <span class="material-symbols-outlined" style="font-size:14px;">delete</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div style="font-size:13px; color:var(--slate-700); line-height:1.5;">${r.comment}</div>
+                                </div>
+                            `).join('') : `<div style="text-align:center; color:var(--slate-400); padding:16px; font-size:13px;">No reviews written yet.</div>`}
+                        </div>
+                    </div>
+                `;
+            }));
+
+            container.innerHTML = sections.join('');
+        } catch(e) {
+            console.error(e);
+            container.innerHTML = '<div style="text-align:center; color:var(--red-500); padding:24px;">Error loading reviews.</div>';
+        }
+    }
+
+    function setRating(tripId, value) {
+        document.getElementById(`rating_${tripId}`).value = value;
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById(`star_${tripId}_${i}`).style.color = i <= value ? '#f59e0b' : 'var(--slate-300)';
+        }
+    }
+
+    async function submitReview(tripId) {
+        const rating = parseInt(document.getElementById(`rating_${tripId}`).value);
+        const comment = document.getElementById(`reviewComment_${tripId}`).value.trim();
+        const destinationId = parseInt(document.getElementById(`destId_${tripId}`).value);
+
+        if (!rating || rating < 1) { alert('Please select a star rating'); return; }
+        if (!comment) { alert('Please write a comment'); return; }
+
+        try {
+            const res = await fetch(`${BASE_URL}/reviews/submit`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tripId, userId: user.id, destinationId, rating, comment })
+            });
+            if (res.ok) { alert('✅ Review submitted!'); loadReviewsSection(); }
+            else { alert('Error submitting review.'); }
+        } catch(e) { alert('Error submitting review.'); }
+    }
+
+    async function deleteReview(reviewId, tripId) {
+        if (!confirm('Delete this review?')) return;
+        try {
+            await fetch(`${BASE_URL}/reviews/${reviewId}/user/${user.id}`, { method: 'DELETE' });
+            loadReviewsSection();
+        } catch(e) { alert('Error deleting review.'); }
+    }
+
+
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        return new Date(dateStr).toLocaleDateString('en-US', {
+            month: 'short', day: 'numeric', year: 'numeric',
+            hour: '2-digit', minute: '2-digit'
+        });
+    }
+
+    function logout() {
+        localStorage.removeItem('wandervote_user');
+        window.location.href = 'LOGIN.html';
+    }
+
+    loadNotifications();
+</script>
+</body>
+</html>

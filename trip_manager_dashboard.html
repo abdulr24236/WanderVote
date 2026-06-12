@@ -8,355 +8,746 @@
 </head>
 <body>
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-        <div class="sidebar-logo">
-            <h1>WanderVote</h1>
-            <p>Trip Manager Portal</p>
+
+<div class="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">
+            <span class="material-symbols-outlined">travel_explore</span>
         </div>
-
-        <nav class="sidebar-nav">
-            <span class="nav-section-label">Main</span>
-            <a class="nav-item active" onclick="showSection('overview', this)">
-                <span class="material-symbols-outlined">bar_chart</span> Overview
-            </a>
-            <a class="nav-item" onclick="showSection('trips', this)">
-                <span class="material-symbols-outlined">flight</span> My Trips
-            </a>
-            <a class="nav-item" onclick="showSection('participants', this)">
-                <span class="material-symbols-outlined">group</span> Participants
-            </a>
-            <a class="nav-item" onclick="showSection('voting', this)">
-                <span class="material-symbols-outlined">how_to_vote</span> Voting
-            </a>
-
-            <span class="nav-section-label">Reports</span>
-            <a class="nav-item" onclick="showSection('preferences', this)">
-                <span class="material-symbols-outlined">checklist</span> Preferences
-            </a>
-            <a class="nav-item" onclick="showSection('reports', this)">
-                <span class="material-symbols-outlined">history</span> Trip History
-            </a>
-        </nav>
-
-        <div class="sidebar-footer">
-            <div class="user-info">
-                <div class="avatar" id="avatarInitial">TM</div>
-                <div class="user-details">
-                    <div class="user-name" id="sidebarName">Trip Manager</div>
-                    <div class="user-role">Trip Manager</div>
-                </div>
-                <span class="logout-btn material-symbols-outlined" onclick="logout()" title="Logout">logout</span>
-            </div>
+        <div class="logo-text">
+            <h1>WanderVote</h1>
+            <p>Trip Manager</p>
         </div>
     </div>
 
-    <!-- MAIN -->
-    <div class="main">
-        <div class="topbar">
-            <div class="topbar-title" id="pageTitle">Overview</div>
-            <div class="topbar-date" id="topbarDate"></div>
+    <nav class="sidebar-nav">
+        <span class="nav-section-label">Main</span>
+        <a class="nav-item active" onclick="showSection('overview', this)">
+            <span class="material-symbols-outlined">grid_view</span> Overview
+        </a>
+        <a class="nav-item" onclick="showSection('trips', this)">
+            <span class="material-symbols-outlined">flight_takeoff</span> My Trips
+        </a>
+        <a class="nav-item" onclick="showSection('progress', this)">
+            <span class="material-symbols-outlined">timeline</span> Trip Progress
+        </a>
+        <a class="nav-item" onclick="showSection('participants', this)">
+            <span class="material-symbols-outlined">group</span> Participants
+        </a>
+        <a class="nav-item" onclick="showSection('voting', this)">
+            <span class="material-symbols-outlined">how_to_vote</span> Voting
+        </a>
+
+        <span class="nav-section-label">Reports</span>
+        <a class="nav-item" onclick="showSection('preferences', this)">
+            <span class="material-symbols-outlined">tune</span> Preferences
+        </a>
+        <a class="nav-item" onclick="showSection('history', this)">
+            <span class="material-symbols-outlined">history</span> Trip History
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="user-card">
+            <div class="avatar" id="avatarInitial">TM</div>
+            <div class="user-details">
+                <div class="user-name" id="sidebarName">Trip Manager</div>
+                <div class="user-role">Trip Manager</div>
+            </div>
+            <span class="logout-btn material-symbols-outlined" onclick="logout()" title="Logout">logout</span>
         </div>
+    </div>
+</div>
 
-        <div class="content">
 
-            <!-- OVERVIEW -->
-            <div class="section active" id="section-overview">
-                <div class="stats-grid">
-                    <div class="stat-card blue">
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-title" id="pageTitle">Overview</div>
+            <div class="topbar-badge">Trip Manager</div>
+        </div>
+        <div class="topbar-date" id="topbarDate"></div>
+    </div>
+
+    <div class="content">
+
+
+        <div class="section active" id="section-overview">
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><span class="material-symbols-outlined">flight_takeoff</span></div>
+                    <div class="stat-body">
                         <div class="stat-label">Total Trips</div>
-                        <div class="stat-value">4</div>
-                        <div class="stat-sub">2 active, 2 completed</div>
+                        <div class="stat-value" id="ov-total">—</div>
+                        <div class="stat-sub" id="ov-sub">— active · — completed</div>
                     </div>
-                    <div class="stat-card green">
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><span class="material-symbols-outlined">group</span></div>
+                    <div class="stat-body">
                         <div class="stat-label">Participants</div>
-                        <div class="stat-value">24</div>
+                        <div class="stat-value" id="ov-participants">—</div>
                         <div class="stat-sub">Across all trips</div>
                     </div>
-                    <div class="stat-card orange">
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange"><span class="material-symbols-outlined">pending_actions</span></div>
+                    <div class="stat-body">
                         <div class="stat-label">Pending Surveys</div>
-                        <div class="stat-value">7</div>
+                        <div class="stat-value" id="ov-pending">—</div>
                         <div class="stat-sub">Awaiting responses</div>
                     </div>
-                    <div class="stat-card purple">
-                        <div class="stat-label">Votes Cast</div>
-                        <div class="stat-value">18</div>
-                        <div class="stat-sub">In active trips</div>
-                    </div>
                 </div>
-
-                <div class="bottom-grid">
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div class="panel-title">Recent Trips</div>
-                            <a class="panel-action" onclick="showSection('trips', document.querySelectorAll('.nav-item')[1])">View all →</a>
-                        </div>
-                        <div class="trip-item">
-                            <div class="trip-icon"><span class="material-symbols-outlined">landscape</span></div>
-                            <div class="trip-info">
-                                <div class="trip-name">Northern Areas Trip</div>
-                                <div class="trip-meta">8 participants · Created 2 days ago</div>
-                            </div>
-                            <span class="trip-status status-voting">Voting</span>
-                        </div>
-                        <div class="trip-item">
-                            <div class="trip-icon"><span class="material-symbols-outlined">beach_access</span></div>
-                            <div class="trip-info">
-                                <div class="trip-name">Beach Getaway</div>
-                                <div class="trip-meta">6 participants · Created 5 days ago</div>
-                            </div>
-                            <span class="trip-status status-collecting">Collecting</span>
-                        </div>
-                        <div class="trip-item">
-                            <div class="trip-icon"><span class="material-symbols-outlined">location_city</span></div>
-                            <div class="trip-info">
-                                <div class="trip-name">City Tour Lahore</div>
-                                <div class="trip-meta">10 participants · Created 2 weeks ago</div>
-                            </div>
-                            <span class="trip-status status-decided">Decided</span>
-                        </div>
-                        <div class="trip-item">
-                            <div class="trip-icon"><span class="material-symbols-outlined">forest</span></div>
-                            <div class="trip-info">
-                                <div class="trip-name">Countryside Retreat</div>
-                                <div class="trip-meta">4 participants · Created 1 month ago</div>
-                            </div>
-                            <span class="trip-status status-decided">Decided</span>
-                        </div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-header">
-                            <div class="panel-title">Recent Activity</div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background:#16a34a"></div>
-                            <div>
-                                <div class="activity-text">Ahmed voted for <strong>Hunza Valley</strong> in Northern Areas Trip</div>
-                                <div class="activity-time">10 minutes ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background:#2563eb"></div>
-                            <div>
-                                <div class="activity-text">Sara submitted preference survey for Beach Getaway</div>
-                                <div class="activity-time">1 hour ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background:#ea580c"></div>
-                            <div>
-                                <div class="activity-text">3 participants haven't responded to Beach Getaway survey</div>
-                                <div class="activity-time">3 hours ago</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background:#7c3aed"></div>
-                            <div>
-                                <div class="activity-text"><strong>Naran</strong> selected as final destination for City Tour</div>
-                                <div class="activity-time">Yesterday</div>
-                            </div>
-                        </div>
-                        <div class="activity-item">
-                            <div class="activity-dot" style="background:#2563eb"></div>
-                            <div>
-                                <div class="activity-text">You added 2 new participants to Northern Areas Trip</div>
-                                <div class="activity-time">2 days ago</div>
-                            </div>
-                        </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple"><span class="material-symbols-outlined">how_to_vote</span></div>
+                    <div class="stat-body">
+                        <div class="stat-label">Completed Trips</div>
+                        <div class="stat-value" id="ov-completed">—</div>
+                        <div class="stat-sub">Successfully finished</div>
                     </div>
                 </div>
             </div>
 
-            <!-- MY TRIPS -->
-            <div class="section" id="section-trips">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-                    <div style="font-size:14px; color:#64748b;">Manage all your trips from here.</div>
-                    <button class="create-btn">
-                        <span class="material-symbols-outlined" style="font-size:18px;">add</span> Create New Trip
-                    </button>
-                </div>
+            <div class="two-col">
+               
                 <div class="panel">
-                    <div class="panel-title" style="margin-bottom:20px;">All Trips</div>
-                    <div class="trip-item">
-                        <div class="trip-icon"><span class="material-symbols-outlined">landscape</span></div>
-                        <div class="trip-info">
-                            <div class="trip-name">Northern Areas Trip</div>
-                            <div class="trip-meta">8 participants · Voting in progress</div>
-                        </div>
-                        <span class="trip-status status-voting">Voting</span>
+                    <div class="panel-head">
+                        <div class="panel-title">Recent Trips</div>
+                        <a class="panel-action" onclick="showSection('trips', document.querySelectorAll('.nav-item')[1])">
+                            View all <span class="material-symbols-outlined" style="font-size:15px;">arrow_forward</span>
+                        </a>
                     </div>
-                    <div class="trip-item">
-                        <div class="trip-icon"><span class="material-symbols-outlined">beach_access</span></div>
-                        <div class="trip-info">
-                            <div class="trip-name">Beach Getaway</div>
-                            <div class="trip-meta">6 participants · Collecting preferences</div>
-                        </div>
-                        <span class="trip-status status-collecting">Collecting</span>
+                    <div class="panel-body" id="ov-recent-trips">
+                        <div style="color:var(--slate-400); font-size:13px; padding:12px;">Loading...</div>
                     </div>
-                    <div class="trip-item">
-                        <div class="trip-icon"><span class="material-symbols-outlined">location_city</span></div>
-                        <div class="trip-info">
-                            <div class="trip-name">City Tour Lahore</div>
-                            <div class="trip-meta">10 participants · Destination decided</div>
-                        </div>
-                        <span class="trip-status status-decided">Decided</span>
+                </div>
+
+                
+                <div class="panel">
+                    <div class="panel-head">
+                        <div class="panel-title">Trip Status Breakdown</div>
                     </div>
-                    <div class="trip-item">
-                        <div class="trip-icon"><span class="material-symbols-outlined">forest</span></div>
-                        <div class="trip-info">
-                            <div class="trip-name">Countryside Retreat</div>
-                            <div class="trip-meta">4 participants · Destination decided</div>
-                        </div>
-                        <span class="trip-status status-decided">Decided</span>
+                    <div class="panel-body" id="ov-status-breakdown">
+                        <div style="color:var(--slate-400); font-size:13px; padding:12px;">Loading...</div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- PARTICIPANTS -->
-            <div class="section" id="section-participants">
-                <div class="panel">
-                    <div class="panel-header">
-                        <div class="panel-title">Participants</div>
-                        <button class="create-btn">
-                            <span class="material-symbols-outlined" style="font-size:18px;">person_add</span> Add Participant
-                        </button>
-                    </div>
-                    <table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+                
+        <div class="section" id="section-trips">
+            <div class="page-header">
+                <div>
+                    <div class="page-header-title">My Trips</div>
+                    <div class="page-header-sub">Manage and track all your trips</div>
+                </div>
+                <button class="btn-primary">
+                    <span class="material-symbols-outlined">add</span> Create New Trip
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-body" style="padding:0;">
+                    <table class="data-table">
                         <thead>
-                            <tr style="border-bottom:2px solid #e2e8f0; color:#94a3b8; font-size:11px; text-transform:uppercase; letter-spacing:0.06em;">
-                                <th style="padding:10px 8px; text-align:left;">Name</th>
-                                <th style="padding:10px 8px; text-align:left;">Email</th>
-                                <th style="padding:10px 8px; text-align:left;">Trip</th>
-                                <th style="padding:10px 8px; text-align:left;">Survey</th>
-                                <th style="padding:10px 8px; text-align:left;">Voted</th>
+                            <tr>
+                                <th>Trip</th>
+                                <th>Participants</th>
+                                <th>Created</th>
+                                <th>Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr style="border-bottom:1px solid #f1f5f9;">
-                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Ahmed Khan</td>
-                                <td style="padding:12px 8px; color:#64748b;">ahmed@email.com</td>
-                                <td style="padding:12px 8px; color:#64748b;">Northern Areas</td>
-                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Done</span></td>
-                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Yes</span></td>
-                            </tr>
-                            <tr style="border-bottom:1px solid #f1f5f9;">
-                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Sara Ali</td>
-                                <td style="padding:12px 8px; color:#64748b;">sara@email.com</td>
-                                <td style="padding:12px 8px; color:#64748b;">Beach Getaway</td>
-                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Done</span></td>
-                                <td style="padding:12px 8px;"><span style="color:#94a3b8;">— Pending</span></td>
-                            </tr>
-                            <tr style="border-bottom:1px solid #f1f5f9;">
-                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Usman Raza</td>
-                                <td style="padding:12px 8px; color:#64748b;">usman@email.com</td>
-                                <td style="padding:12px 8px; color:#64748b;">Beach Getaway</td>
-                                <td style="padding:12px 8px;"><span style="color:#ea580c; font-weight:700;">✗ Pending</span></td>
-                                <td style="padding:12px 8px;"><span style="color:#94a3b8;">— Pending</span></td>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="trip-icon" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:17px;">landscape</span></div>
+                                        <span class="td-name">Northern Areas Trip</span>
+                                    </div>
+                                </td>
+                                <td>8 members</td>
+                                <td>Apr 23, 2026</td>
+                                <td><span class="badge badge-voting">Voting</span></td>
+                                <td><button class="btn-outline" style="padding:5px 10px; font-size:12px;">Manage</button></td>
                             </tr>
                             <tr>
-                                <td style="padding:12px 8px; font-weight:600; color:#1e293b;">Fatima Malik</td>
-                                <td style="padding:12px 8px; color:#64748b;">fatima@email.com</td>
-                                <td style="padding:12px 8px; color:#64748b;">Northern Areas</td>
-                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Done</span></td>
-                                <td style="padding:12px 8px;"><span style="color:#16a34a; font-weight:700;">✓ Yes</span></td>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="trip-icon" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:17px;">beach_access</span></div>
+                                        <span class="td-name">Beach Getaway</span>
+                                    </div>
+                                </td>
+                                <td>6 members</td>
+                                <td>Apr 20, 2026</td>
+                                <td><span class="badge badge-collecting">Collecting</span></td>
+                                <td><button class="btn-outline" style="padding:5px 10px; font-size:12px;">Manage</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="trip-icon" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:17px;">location_city</span></div>
+                                        <span class="td-name">City Tour Lahore</span>
+                                    </div>
+                                </td>
+                                <td>10 members</td>
+                                <td>Apr 11, 2026</td>
+                                <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                <td><button class="btn-outline" style="padding:5px 10px; font-size:12px;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="trip-icon" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:17px;">forest</span></div>
+                                        <span class="td-name">Countryside Retreat</span>
+                                    </div>
+                                </td>
+                                <td>4 members</td>
+                                <td>Mar 25, 2026</td>
+                                <td><span class="badge badge-confirmed">Confirmed</span></td>
+                                <td><button class="btn-outline" style="padding:5px 10px; font-size:12px;">View</button></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
-
-            <!-- VOTING -->
-            <div class="section" id="section-voting">
-                <div class="panel">
-                    <div class="panel-title" style="margin-bottom:20px;">Voting Results — Northern Areas Trip</div>
-                    <div style="display:flex; flex-direction:column; gap:16px;">
-                        <div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                                <span style="font-size:13.5px; font-weight:600; color:#1e293b;">Hunza Valley</span>
-                                <span style="font-size:13px; font-weight:700; color:#2563eb;">5 votes</span>
-                            </div>
-                            <div style="background:#e2e8f0; border-radius:99px; height:8px;">
-                                <div style="width:62%; background:#2563eb; border-radius:99px; height:8px;"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                                <span style="font-size:13.5px; font-weight:600; color:#1e293b;">Swat Valley</span>
-                                <span style="font-size:13px; font-weight:700; color:#7c3aed;">2 votes</span>
-                            </div>
-                            <div style="background:#e2e8f0; border-radius:99px; height:8px;">
-                                <div style="width:25%; background:#7c3aed; border-radius:99px; height:8px;"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                                <span style="font-size:13.5px; font-weight:600; color:#1e293b;">Naran Kaghan</span>
-                                <span style="font-size:13px; font-weight:700; color:#ea580c;">1 vote</span>
-                            </div>
-                            <div style="background:#e2e8f0; border-radius:99px; height:8px;">
-                                <div style="width:12%; background:#ea580c; border-radius:99px; height:8px;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="margin-top:24px; padding:14px 18px; background:#eff6ff; border-radius:12px; font-size:13px; color:#1d4ed8; font-weight:600; display:flex; align-items:center; gap:8px;">
-                        <span class="material-symbols-outlined" style="font-size:18px;">emoji_events</span>
-                        Leading destination: Hunza Valley (5/8 votes)
-                    </div>
-                </div>
-            </div>
-
-            <!-- PREFERENCES -->
-            <div class="section" id="section-preferences">
-                <div class="panel">
-                    <div class="panel-title" style="margin-bottom:20px;">Preference Summary — Beach Getaway</div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
-                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Budget Range</div>
-                            <div style="font-size:13.5px; color:#1e293b;">Most prefer: <strong>PKR 10,000 – 20,000</strong></div>
-                        </div>
-                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
-                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Trip Duration</div>
-                            <div style="font-size:13.5px; color:#1e293b;">Most prefer: <strong>2–3 days</strong></div>
-                        </div>
-                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
-                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Activities</div>
-                            <div style="font-size:13.5px; color:#1e293b;">Swimming, Hiking, Sightseeing</div>
-                        </div>
-                        <div style="background:#f8fafc; border-radius:12px; padding:18px;">
-                            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:#94a3b8; margin-bottom:10px;">Survey Response</div>
-                            <div style="font-size:13.5px; color:#1e293b;"><strong>3/6</strong> participants responded</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TRIP HISTORY -->
-            <div class="section" id="section-reports">
-                <div class="panel">
-                    <div class="panel-title" style="margin-bottom:20px;">Trip History</div>
-                    <div class="trip-item">
-                        <div class="trip-icon"><span class="material-symbols-outlined">location_city</span></div>
-                        <div class="trip-info">
-                            <div class="trip-name">City Tour Lahore</div>
-                            <div class="trip-meta">10 participants · Final destination: Naran · Completed 2 weeks ago</div>
-                        </div>
-                        <span class="trip-status status-decided">Completed</span>
-                    </div>
-                    <div class="trip-item">
-                        <div class="trip-icon"><span class="material-symbols-outlined">forest</span></div>
-                        <div class="trip-info">
-                            <div class="trip-name">Countryside Retreat</div>
-                            <div class="trip-meta">4 participants · Final destination: Murree · Completed 1 month ago</div>
-                        </div>
-                        <span class="trip-status status-decided">Completed</span>
-                    </div>
-                </div>
-            </div>
-
         </div>
-    </div>
 
-    <script src="js/dashboard.js"></script>
+        <div class="section" id="section-progress">
+            <div class="page-header">
+                <div>
+                    <div class="page-header-title">Trip Progress</div>
+                    <div class="page-header-sub">Track where each trip is in the planning pipeline</div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-bottom:20px;">
+                <div class="panel-head">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div class="trip-icon"><span class="material-symbols-outlined">landscape</span></div>
+                        <div>
+                            <div class="panel-title">Northern Areas Trip</div>
+                            <div style="font-size:12px; color:#94A3B8; margin-top:2px;">8 participants · Started Apr 23</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-voting">Voting</span>
+                </div>
+                <div class="panel-body">
+                    <div class="trip-steps">
+                        <div class="step done">
+                            <div class="step-circle"><span class="material-symbols-outlined" style="font-size:16px;">check</span></div>
+                            <div class="step-label">Trip<br/>Created</div>
+                        </div>
+                        <div class="step done">
+                            <div class="step-circle"><span class="material-symbols-outlined" style="font-size:16px;">check</span></div>
+                            <div class="step-label">Participants<br/>Added</div>
+                        </div>
+                        <div class="step done">
+                            <div class="step-circle"><span class="material-symbols-outlined" style="font-size:16px;">check</span></div>
+                            <div class="step-label">Preferences<br/>Collected</div>
+                        </div>
+                        <div class="step active">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Destination<br/>Voting</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">Package<br/>Selection</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-circle">6</div>
+                            <div class="step-label">Trip<br/>Confirmed</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                            <span style="font-size:12px; font-weight:600; color:#475569;">Overall Progress</span>
+                            <span style="font-size:12px; font-weight:700; color:#2563EB;">60%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" style="width:60%;"></div>
+                        </div>
+                    </div>
+                    <div class="info-box blue">
+                        <span class="material-symbols-outlined">info</span>
+                        Voting is in progress — 5 of 8 participants have voted so far.
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <div class="trip-icon"><span class="material-symbols-outlined">beach_access</span></div>
+                        <div>
+                            <div class="panel-title">Beach Getaway</div>
+                            <div style="font-size:12px; color:#94A3B8; margin-top:2px;">6 participants · Started Apr 20</div>
+                        </div>
+                    </div>
+                    <span class="badge badge-collecting">Collecting</span>
+                </div>
+                <div class="panel-body">
+                    <div class="trip-steps">
+                        <div class="step done">
+                            <div class="step-circle"><span class="material-symbols-outlined" style="font-size:16px;">check</span></div>
+                            <div class="step-label">Trip<br/>Created</div>
+                        </div>
+                        <div class="step done">
+                            <div class="step-circle"><span class="material-symbols-outlined" style="font-size:16px;">check</span></div>
+                            <div class="step-label">Participants<br/>Added</div>
+                        </div>
+                        <div class="step active">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">Preferences<br/>Collected</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-circle">4</div>
+                            <div class="step-label">Destination<br/>Voting</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-circle">5</div>
+                            <div class="step-label">Package<br/>Selection</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-circle">6</div>
+                            <div class="step-label">Trip<br/>Confirmed</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                            <span style="font-size:12px; font-weight:600; color:#475569;">Overall Progress</span>
+                            <span style="font-size:12px; font-weight:700; color:#2563EB;">33%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" style="width:33%;"></div>
+                        </div>
+                    </div>
+                    <div class="info-box orange">
+                        <span class="material-symbols-outlined">warning</span>
+                        3 of 6 participants haven't submitted their preferences yet.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="section-participants">
+            <div class="page-header">
+                <div>
+                    <div class="page-header-title">Participants</div>
+                    <div class="page-header-sub">Manage participants across all your trips</div>
+                </div>
+                <button class="btn-primary">
+                    <span class="material-symbols-outlined">person_add</span> Add Participant
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-body" style="padding:0;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Trip</th>
+                                <th>Survey</th>
+                                <th>Voted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="td-name">Ahmed Khan</td>
+                                <td>ahmed@email.com</td>
+                                <td>Northern Areas</td>
+                                <td><span class="badge badge-confirmed">Done</span></td>
+                                <td><span class="badge badge-confirmed">Yes</span></td>
+                            </tr>
+                            <tr>
+                                <td class="td-name">Sara Ali</td>
+                                <td>sara@email.com</td>
+                                <td>Beach Getaway</td>
+                                <td><span class="badge badge-confirmed">Done</span></td>
+                                <td><span class="badge badge-collecting">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td class="td-name">Usman Raza</td>
+                                <td>usman@email.com</td>
+                                <td>Beach Getaway</td>
+                                <td><span class="badge badge-cancelled">Pending</span></td>
+                                <td><span class="badge badge-cancelled">No</span></td>
+                            </tr>
+                            <tr>
+                                <td class="td-name">Fatima Malik</td>
+                                <td>fatima@email.com</td>
+                                <td>Northern Areas</td>
+                                <td><span class="badge badge-confirmed">Done</span></td>
+                                <td><span class="badge badge-confirmed">Yes</span></td>
+                            </tr>
+                            <tr>
+                                <td class="td-name">Ali Hassan</td>
+                                <td>ali@email.com</td>
+                                <td>Northern Areas</td>
+                                <td><span class="badge badge-confirmed">Done</span></td>
+                                <td><span class="badge badge-collecting">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="section-voting">
+            <div class="page-header">
+                <div>
+                    <div class="page-header-title">Voting Results</div>
+                    <div class="page-header-sub">Northern Areas Trip — 8 total participants</div>
+                </div>
+                <button class="btn-outline">
+                    <span class="material-symbols-outlined" style="font-size:16px;">refresh</span> Re-run Vote
+                </button>
+            </div>
+
+            <div class="two-col">
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Destination Votes</div></div>
+                    <div class="panel-body">
+                        <div style="display:flex; flex-direction:column; gap:18px;">
+                            <div>
+                                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                    <span style="font-size:13.5px; font-weight:700; color:#1E293B;">Hunza Valley</span>
+                                    <span style="font-size:13px; font-weight:700; color:#2563EB;">5 votes · 62%</span>
+                                </div>
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" style="width:62%;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                    <span style="font-size:13.5px; font-weight:700; color:#1E293B;">Swat Valley</span>
+                                    <span style="font-size:13px; font-weight:700; color:#7C3AED;">2 votes · 25%</span>
+                                </div>
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" style="width:25%; background:linear-gradient(90deg,#A855F7,#7C3AED);"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                    <span style="font-size:13.5px; font-weight:700; color:#1E293B;">Naran Kaghan</span>
+                                    <span style="font-size:13px; font-weight:700; color:#EA580C;">1 vote · 13%</span>
+                                </div>
+                                <div class="progress-bar-track">
+                                    <div class="progress-bar-fill" style="width:13%; background:linear-gradient(90deg,#FB923C,#EA580C);"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="info-box blue" style="margin-top:20px;">
+                            <span class="material-symbols-outlined">emoji_events</span>
+                            Leading: Hunza Valley with 5 votes — threshold of 10 not yet met.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Voting Summary</div></div>
+                    <div class="panel-body">
+                        <div style="display:flex; flex-direction:column; gap:14px;">
+                            <div style="display:flex; justify-content:space-between; padding:14px; background:#F8FAFC; border-radius:10px;">
+                                <span style="font-size:13px; font-weight:600; color:#475569;">Total Participants</span>
+                                <span style="font-size:13px; font-weight:800; color:#0F172A;">8</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding:14px; background:#F8FAFC; border-radius:10px;">
+                                <span style="font-size:13px; font-weight:600; color:#475569;">Votes Cast</span>
+                                <span style="font-size:13px; font-weight:800; color:#0F172A;">5 / 8</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding:14px; background:#F8FAFC; border-radius:10px;">
+                                <span style="font-size:13px; font-weight:600; color:#475569;">Minimum Required</span>
+                                <span style="font-size:13px; font-weight:800; color:#0F172A;">10</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding:14px; background:#FEF9C3; border-radius:10px;">
+                                <span style="font-size:13px; font-weight:600; color:#A16207;">Re-runs Remaining</span>
+                                <span style="font-size:13px; font-weight:800; color:#A16207;">2 of 3</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; padding:14px; background:#F8FAFC; border-radius:10px;">
+                                <span style="font-size:13px; font-weight:600; color:#475569;">Voting Deadline</span>
+                                <span style="font-size:13px; font-weight:800; color:#0F172A;">Apr 27, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="section-preferences">
+            <div class="page-header">
+                <div>
+                    <div class="page-header-title">Preferences Summary</div>
+                    <div class="page-header-sub">Beach Getaway — collected from 3 of 6 participants</div>
+                </div>
+            </div>
+
+            <div class="three-col">
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Budget Range</div></div>
+                    <div class="panel-body">
+                        <div style="font-size:22px; font-weight:800; color:#2563EB; margin-bottom:6px;">PKR 10k–20k</div>
+                        <div style="font-size:12.5px; color:#94A3B8;">Most preferred range</div>
+                        <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                                <span style="color:#475569;">PKR 5k–10k</span><span style="font-weight:700; color:#1E293B;">1 person</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                                <span style="color:#475569; font-weight:700;">PKR 10k–20k</span><span style="font-weight:700; color:#2563EB;">2 people</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                                <span style="color:#475569;">PKR 20k+</span><span style="font-weight:700; color:#1E293B;">0 people</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Trip Duration</div></div>
+                    <div class="panel-body">
+                        <div style="font-size:22px; font-weight:800; color:#2563EB; margin-bottom:6px;">2–3 Days</div>
+                        <div style="font-size:12.5px; color:#94A3B8;">Most preferred duration</div>
+                        <div style="margin-top:16px; display:flex; flex-direction:column; gap:8px;">
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                                <span style="color:#475569;">1 day</span><span style="font-weight:700; color:#1E293B;">0 people</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                                <span style="color:#475569; font-weight:700;">2–3 days</span><span style="font-weight:700; color:#2563EB;">2 people</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+                                <span style="color:#475569;">4–5 days</span><span style="font-weight:700; color:#1E293B;">1 person</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Preferred Activities</div></div>
+                    <div class="panel-body">
+                        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="progress-bar-track" style="flex:1; height:6px;">
+                                    <div class="progress-bar-fill" style="width:100%; height:6px;"></div>
+                                </div>
+                                <span style="font-size:12.5px; color:#475569; width:80px;">Swimming</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="progress-bar-track" style="flex:1; height:6px;">
+                                    <div class="progress-bar-fill" style="width:66%; height:6px;"></div>
+                                </div>
+                                <span style="font-size:12.5px; color:#475569; width:80px;">Hiking</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="progress-bar-track" style="flex:1; height:6px;">
+                                    <div class="progress-bar-fill" style="width:33%; height:6px;"></div>
+                                </div>
+                                <span style="font-size:12.5px; color:#475569; width:80px;">Sightseeing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head"><div class="panel-title">Survey Response Status</div></div>
+                <div class="panel-body" style="padding:0;">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Participant</th><th>Response</th><th>Budget</th><th>Duration</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="td-name">Sara Ali</td>
+                                <td><span class="badge badge-confirmed">Submitted</span></td>
+                                <td>PKR 10k–20k</td>
+                                <td>2–3 days</td>
+                            </tr>
+                            <tr>
+                                <td class="td-name">Ahmed Khan</td>
+                                <td><span class="badge badge-confirmed">Submitted</span></td>
+                                <td>PKR 5k–10k</td>
+                                <td>4–5 days</td>
+                            </tr>
+                            <tr>
+                                <td class="td-name">Usman Raza</td>
+                                <td><span class="badge badge-cancelled">Pending</span></td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="section-history">
+            <div class="page-header">
+                <div>
+                    <div class="page-header-title">Trip History</div>
+                    <div class="page-header-sub">All completed and cancelled trips</div>
+                </div>
+                <button class="btn-outline">
+                    <span class="material-symbols-outlined" style="font-size:16px;">download</span> Export Report
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-body" style="padding:0;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Trip</th>
+                                <th>Participants</th>
+                                <th>Destination</th>
+                                <th>Package</th>
+                                <th>Cost/Person</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="trip-icon" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:17px;">location_city</span></div>
+                                        <span class="td-name">City Tour Lahore</span>
+                                    </div>
+                                </td>
+                                <td>10 members</td>
+                                <td>Naran</td>
+                                <td>Standard</td>
+                                <td style="font-weight:700; color:#2563EB;">PKR 15,000</td>
+                                <td><span class="badge badge-confirmed">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display:flex; align-items:center; gap:10px;">
+                                        <div class="trip-icon" style="width:32px;height:32px;"><span class="material-symbols-outlined" style="font-size:17px;">forest</span></div>
+                                        <span class="td-name">Countryside Retreat</span>
+                                    </div>
+                                </td>
+                                <td>4 members</td>
+                                <td>Murree</td>
+                                <td>Budget</td>
+                                <td style="font-weight:700; color:#2563EB;">PKR 8,500</td>
+                                <td><span class="badge badge-confirmed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+const BASE_URL = 'http://localhost:8080';
+const now = new Date();
+document.getElementById('topbarDate').textContent = now.toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+});
+
+const user = JSON.parse(localStorage.getItem('wandervote_user') || '{}');
+if (user.fullName) {
+    document.getElementById('sidebarName').textContent = user.fullName;
+    document.getElementById('avatarInitial').textContent = user.fullName.charAt(0).toUpperCase();
+}
+
+const BADGE_MAP = {
+    DRAFT:            'badge-planning',
+    PENDING_APPROVAL: 'badge-planning',
+    VOTING:           'badge-voting',
+    CONFIRMED:        'badge-confirmed',
+    COMPLETED:        'badge-confirmed',
+    CANCELLED:        'badge-cancelled',
+    REJECTED:         'badge-cancelled',
+};
+
+function badgeClass(status) {
+    return BADGE_MAP[status] || 'badge-planning';
+}
+
+function statusLabel(status) {
+    return status.replace(/_/g, ' ');
+}
+
+async function loadOverview() {
+    if (!user.id) return;
+    try {
+        const res = await fetch(`${BASE_URL}/trips/manager/${user.id}`);
+        const trips = await res.json();
+
+        const total     = trips.length;
+        const active    = trips.filter(t => !['COMPLETED','CANCELLED','REJECTED'].includes(t.status)).length;
+        const completed = trips.filter(t => t.status === 'COMPLETED').length;
+
+        document.getElementById('ov-total').textContent     = total;
+        document.getElementById('ov-sub').textContent       = `${active} active · ${completed} completed`;
+        document.getElementById('ov-completed').textContent = completed;
+
+        let totalParticipants = 0;
+        let totalPending = 0;
+        await Promise.all(trips.map(async (trip) => {
+            try {
+                const cRes = await fetch(`${BASE_URL}/participants/trip/${trip.id}/count`);
+                totalParticipants += await cRes.json();
+
+                const pRes = await fetch(`${BASE_URL}/preferences/trip/${trip.id}`);
+                const prefs = await pRes.json();
+                const submittedCount = prefs.length;
+                const partRes = await fetch(`${BASE_URL}/participants/trip/${trip.id}`);
+                const parts = await partRes.json();
+                totalPending += Math.max(0, parts.length - submittedCount);
+            } catch {}
+        }));
+
+        document.getElementById('ov-participants').textContent = totalParticipants;
+        document.getElementById('ov-pending').textContent      = totalPending;
+
+        const recent = [...trips].reverse().slice(0, 4);
+        const recentEl = document.getElementById('ov-recent-trips');
+        if (!recent.length) {
+            recentEl.innerHTML = '<div style="color:var(--slate-400); font-size:13px; padding:12px;">No trips yet.</div>';
+        } else {
+            recentEl.innerHTML = recent.map(trip => `
+                <div class="trip-item">
+                    <div class="trip-icon"><span class="material-symbols-outlined">flight_takeoff</span></div>
+                    <div class="trip-info">
+                        <div class="trip-name">${trip.name}</div>
+                        <div class="trip-meta">${trip.departureCity || 'No city'}</div>
+                    </div>
+                    <span class="badge ${badgeClass(trip.status)}">${statusLabel(trip.status)}</span>
+                </div>
+            `).join('');
+        }
+
+        const statusCounts = {};
+        trips.forEach(t => { statusCounts[t.status] = (statusCounts[t.status] || 0) + 1; });
+        const breakdownEl = document.getElementById('ov-status-breakdown');
+        if (!Object.keys(statusCounts).length) {
+            breakdownEl.innerHTML = '<div style="color:var(--slate-400); font-size:13px; padding:12px;">No data.</div>';
+        } else {
+            breakdownEl.innerHTML = Object.entries(statusCounts).map(([status, count]) => `
+                <div style="display:flex; justify-content:space-between; align-items:center;
+                     padding:10px 0; border-bottom:1px solid var(--slate-100);">
+                    <span class="badge ${badgeClass(status)}">${statusLabel(status)}</span>
+                    <span style="font-size:15px; font-weight:800; color:var(--slate-800);">${count}</span>
+                </div>
+            `).join('');
+        }
+
+    } catch(e) {
+        console.error('Error loading overview:', e);
+    }
+}
+
+loadOverview();
+</script>
+
+<script src="js/dashboard.js"></script>
 </body>
 </html>
